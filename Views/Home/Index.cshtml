@@ -1,0 +1,35 @@
+﻿@model List<PRELIM_LAB3_31A1_ZAINULCALEB_MONTANO.Models.BaseEntity>
+
+<h2>Customer List</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Full Name</th>
+        <th>Age</th>
+        <th>Customer ID</th>
+        <th>VIP</th>
+    </tr>
+
+    @foreach (var customer in Model)
+    {
+        var isVIP = "False";
+        string description = "";
+
+        if (customer is IDescribable describable)
+        {
+            description = describable.Description;
+        }
+
+        if (customer is PremiumCustomer)
+        {
+            isVIP = "True";
+        }
+
+        <tr>
+            <td>@customer.FullName</td>
+            <td>@customer.Age</td>
+            <td>@customer.CustomerID</td>
+            <td>@isVIP</td>
+        </tr>
+    }
+</table>
